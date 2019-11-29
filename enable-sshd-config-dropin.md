@@ -2,9 +2,9 @@ Composable sshd_config
     
 ```yaml
 systemd.units[+]:       
-    - name: sshd-config-dropins.service
-      enabled: true
-      contents: |
+    name: sshd-config-dropins.service
+    enabled: true
+    contents: |
         [Unit]
         Description=Compose sshd_config
         ConditionFirstBoot=yes
