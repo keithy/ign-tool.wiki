@@ -1,6 +1,6 @@
 # Install rpms using ostree overlays
 
-This **plug** demonstrates the facility. Future editions will allow the actual list of rpms to be specified as a parameter.
+This **plug** demonstrates the facility. Future editions will allow the list of rpms to be specified as a parameter.
 
 Adding overlays to rpm-ostree is risky due to the push model used for providing server updates. Upstream testing will not have been performed on your specific combination of packages. Mitigate this risk by having some servers running on the 'next' stream so you know whats coming. 
 
