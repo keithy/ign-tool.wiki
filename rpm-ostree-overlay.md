@@ -5,11 +5,10 @@ This **plug** demonstrates the facility. Future editions will allow the actual l
 Adding overlays to rpm-ostree is risky due to the push model used for providing server updates. Upstream testing will not have been performed on your specific combination of packages. Mitigate this risk by having some servers running on the 'next' stream so you know whats coming. 
 
 ```yaml
-systemd:
-  units:
-    - name: install-overlayed-rpms.service
-      enabled: true
-      contents: |
+systemd.units[+]:
+    name: install-overlayed-rpms.service
+    enabled: true
+    contents: |
         [Unit]
         Description=Install Overlay Packages
         ConditionFirstBoot=yes
