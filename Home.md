@@ -2,4 +2,4 @@
 
 This wiki is a repository for **ignition** _"plugs"_, useful utilities, applications and modules packaged such that they can be merged into an ignition.json file for deployment to a server node at provisioning time.
 
-Logo made with [Logomakr.com](Logomakr.com)
+_Logo made with [Logomakr.com](http://Logomakr.com)_
