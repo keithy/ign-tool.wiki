@@ -19,7 +19,6 @@ systemd:
         Before=boot-complete.target
         [Service]
         Type=oneshot
-        #ExecStart=rpm-ostree override remove python3-libs vim-minimal
         ExecStart=rpm-ostree install nano htop 
         # An alternative to --reboot
         ExecStartPost=rpm-ostree ex livefs --i-like-danger
