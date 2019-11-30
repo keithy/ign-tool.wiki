@@ -1,9 +1,15 @@
 # Install rpms using ostree overlays
 
-This **plug** demonstrates the facility. Future editions will allow the list of rpms to be specified as a parameter.
+This **plug** installs the overlays listed in the environment variable OSTREE_OVERLAY which may be set in  `ign.conf`.
 
+To edit these environment variables:
+```
+ign setup config --edit
+```
+## Notes:
 Adding overlays to rpm-ostree is risky due to the push model used for providing server updates. Upstream testing will not have been performed on your specific combination of packages. Mitigate this risk by having some servers running on the 'next' stream so you know whats coming. 
 
+### The snippets:
 ```yaml
 systemd.units[+]:
     name: install-overlayed-rpms.service
@@ -18,9 +24,9 @@ systemd.units[+]:
         Before=boot-complete.target
         [Service]
         Type=oneshot
-        ExecStart=rpm-ostree install nano htop 
+        ExecStart=rpm-ostree ${OSTREE_OVERLAY}
         # An alternative to --reboot
-        ExecStartPost=rpm-ostree ex livefs --i-like-danger
+        ExecStartPost=rpm-ostree ${OSTREE_OVERLAY_INSTALL_ACTION}
         [Install]
         WantedBy=multi-user.target
         RequiredBy=boot-complete.target
