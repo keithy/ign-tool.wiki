@@ -21,7 +21,7 @@ systemd.units[+]:
         Wants=network-online.target
         After=network-online.target
         After=multi-user.target
-        Before=boot-complete.target
+        After=boot-complete.target
         [Service]
         Type=oneshot
         ExecStart=rpm-ostree ${OSTREE_OVERLAY}
