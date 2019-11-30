@@ -25,7 +25,7 @@ systemd.units[+]:
         [Service]
         Type=oneshot
         ExecStart=rpm-ostree ${OSTREE_OVERLAY}
-        # An alternative to --reboot
+        # --reboot OR ex livefs --i-like-danger
         ExecStartPost=rpm-ostree ${OSTREE_OVERLAY_INSTALL_ACTION}
         [Install]
         WantedBy=multi-user.target
