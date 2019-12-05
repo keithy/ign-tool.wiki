@@ -1,4 +1,4 @@
-# Install rpms using ostree overlays
+## Install rpms using ostree overlays
 
 This **plug** installs the overlays listed in the environment variable OSTREE_OVERLAY which may be set in  `ign.conf`.
 
