@@ -1,4 +1,8 @@
-Packages and Portable - Porous Containers
+# Packages and Portable - Porous Containers
+
+This **unit** finds all tarballs placed by **ignition** in the `/opt/inbox` directory and 
+feeds them to an installer script `coreos-install-pkg.sh` (see below)
+
 ```yaml
 systemd.units[+]:
     name: install-pkgs.service
@@ -12,11 +16,19 @@ systemd.units[+]:
         [Service]
         Type=oneshot
         ExecStartPre=setenforce Permissive
-        ExecStart=-find /opt/inbox -mindepth 3 -maxdepth 3 -name "*.tar.[xg]z" -exec sh /usr/local/libexec/coreos-install-pkg.sh {} \;
+        ExecStart=-find /opt/inbox -mindepth 3 -maxdepth 3 -name "*.tar.[xg]z" \
+                  -exec sh /usr/local/libexec/coreos-install-pkg.sh {} \;
         [Install]
         WantedBy=multi-user.target
         RequiredBy=boot-complete.target
+```
+This installer script unpacks the tarball and treats it as either
 
+* A Portable Service - attached, enabled and started (under the specified security profile)
+* A Package - installed (./pkg/install.sh is run under a specified user account)
+* or both
+
+```yaml
 storage.files[+]:
     path: /usr/local/libexec/coreos-install-pkg.sh
     mode: 0755
@@ -26,7 +38,7 @@ storage.files[+]:
         id: 0
     contents:
         inline: |
-            set -a
+            set -o allexport
             PACKAGES="/usr/local/lib"
             TAR_PATH="$1"
             IFS=/ read -r a b c PROFILE USER ARCHIVE <<< "$TAR_PATH"
