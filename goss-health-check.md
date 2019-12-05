@@ -1,6 +1,6 @@
 (not tested)
 ```yaml
-storage.files[+]:     
+#storage.files[+]:     
 #    path: /etc/sshd_config.d/mortals.conf
 #    mode: 0644
 #    user:
