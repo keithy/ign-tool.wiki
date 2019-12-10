@@ -1,6 +1,3 @@
-Test Header
-===========
-
 Files in `/etc/ssh/sshd_config.d` are appended to `sshd_config` on first boot, thus providing a dropin capability for `sshd_config` that can be used by other ignition **plugs**.
 
 ```yaml
