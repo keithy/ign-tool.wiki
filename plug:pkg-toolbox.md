@@ -7,7 +7,7 @@ This **plug** adds the toolbox package to `/opt/inbox/package/core/toolbox_vX.Y.
 https://github.com/containers/toolbox 
 
 ## Notes:
-Adding overlays to rpm-ostree is risky due to the push model used for providing server updates. Upstream testing will not have been performed on your specific combination of packages.
+(not tested yet - soon)
 
 ### The Package:
 ```yaml
