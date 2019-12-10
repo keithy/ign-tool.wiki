@@ -8,5 +8,3 @@ storage.disks[+]
     - label: var
       wipe_partition_entry: true
 ```
-
-test
