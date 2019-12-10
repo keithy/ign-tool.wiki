@@ -13,7 +13,7 @@ Adding overlays to rpm-ostree is risky due to the push model used for providing 
 ```yaml
 ## Toolbox https://github.com/containers/toolbox 
 storage.files[+]:
-  path: https://github.com/containers/toolbox/releases/download/0.0.17/toolbox-0.0.17.tar.xz
+  path: /opt/inbox/package/core/toolbox_v0.0.17.tar.xz
   contents:
     source: https://github.com/containers/toolbox/releases/download/0.0.17/toolbox-0.0.17.tar.xz
     verification:
