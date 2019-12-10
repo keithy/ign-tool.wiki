@@ -3,7 +3,7 @@
 This **plug** installs the overlays listed in the environment variable OSTREE_OVERLAY.
 
 Environment variables set in file: `plug:rpm-ostree-overlay.conf`
-```conf
+```env
 OSTREE_OVERLAY="htop nano"
 #OSTREE_OVERLAY="htop"
 OSTREE_OVERLAY_INSTALL_ACTION="ex livefs --i-like-danger"
