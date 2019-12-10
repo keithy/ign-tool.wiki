@@ -2,7 +2,7 @@
 
 This **plug** installs the overlays listed in the environment variable OSTREE_OVERLAY.
 
-Environment variables set in file: `plug:rpm-ostree-overlay.conf`
+Environment variables set in file: `plug:rpm-ostree-overlay.env`
 ```env
 OSTREE_OVERLAY="htop nano"
 #OSTREE_OVERLAY="htop"
