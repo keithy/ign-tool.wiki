@@ -2,10 +2,14 @@
 
 This **plug** installs the overlays listed in the environment variable OSTREE_OVERLAY which may be set in  `ign.conf`.
 
-To edit these environment variables:
+Environment variables: `plug:rpm-ostree-overlay.conf`
+```conf
+OSTREE_OVERLAY="htop nano"
+#OSTREE_OVERLAY="htop"
+OSTREE_OVERLAY_INSTALL_ACTION="ex livefs --i-like-danger"
+#OSTREE_OVERLAY_INSTALL_ACTION="--reboot"
 ```
-ign setup config --edit
-```
+
 ## Notes:
 Adding overlays to rpm-ostree is risky due to the push model used for providing server updates. Upstream testing will not have been performed on your specific combination of packages. It is possible to mitigate this risk by having some servers running on the 'next' update stream so you know whats coming.
 
