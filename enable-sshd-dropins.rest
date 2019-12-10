@@ -3,9 +3,8 @@ Test Header
 
 Files in `/etc/ssh/sshd_config.d` are appended to `sshd_config` on first boot, thus providing a dropin capability for `sshd_config` that can be used by other ignition **plugs**.
 
-.. code-block::
-
-    systemd.units[+]:       
+```yaml
+systemd.units[+]:       
     name: sshd-config-dropins.service
     enabled: true
     contents: |
@@ -20,3 +19,4 @@ Files in `/etc/ssh/sshd_config.d` are appended to `sshd_config` on first boot, t
         [Install]
         WantedBy=multi-user.target
         RequiredBy=sshd.service
+```
