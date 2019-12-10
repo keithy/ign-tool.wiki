@@ -13,7 +13,7 @@ It is similar in style to `ign-tool`, being built with the **composable** 'groan
 
 `ign-tool` was concieved for the purpose of provisioning a server that is ready to run `fcos-tools`.
 
-### The Plug Package:
+### The Package:
 ```yaml
 storage.files[+]:
   - path: /opt/inbox/trusted/core/fcos-tools_v0.1.tar.gz
