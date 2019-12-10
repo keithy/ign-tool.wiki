@@ -1,8 +1,8 @@
 ## Install rpms using ostree overlays
 
-This **plug** installs the overlays listed in the environment variable OSTREE_OVERLAY which may be set in  `ign.conf`.
+This **plug** installs the overlays listed in the environment variable OSTREE_OVERLAY.
 
-Environment variables: `plug:rpm-ostree-overlay.conf`
+Environment variables set in file: `plug:rpm-ostree-overlay.conf`
 ```conf
 OSTREE_OVERLAY="htop nano"
 #OSTREE_OVERLAY="htop"
