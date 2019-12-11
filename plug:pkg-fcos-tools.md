@@ -9,7 +9,7 @@ https://github.com/keithy/fcos-tools
 ## Notes:
 
 FCOS-tools is a **composable** collection of utility commands for use on an FCOS server.
-It is similar in style to `ign-tool`, being built with the **composable** '[groan](https://github.com/keithy/groan)' framework.
+It is similar in style to `ign-tool`, being built with the **composable** '[groan](https://github.com/keithy/groan)' framework, so it comes with help/topics/installing/updating functions included. FCOS also has bundled 'sensible' tool for remote deployment and execution.
 
 `ign-tool` was concieved for the purpose of provisioning a server that is ready to run `fcos-tools`.
 
