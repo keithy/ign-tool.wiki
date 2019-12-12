@@ -1,7 +1,7 @@
 example from: https://docs.fedoraproject.org/en-US/fedora-coreos/getting-started/
 ```yaml
 systemd.units[+]:
-  - name: etcd-member.service
+    name: etcd-member.service
     enabled: true
     contents: |
       [Unit]
