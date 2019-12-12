@@ -1,7 +1,6 @@
 example from: https://docs.fedoraproject.org/en-US/fedora-coreos/getting-started/
 ```yaml
-systemd:
-  units:
+systemd.units[+]:
     - name: hello.service
       enabled: true
       contents: |
