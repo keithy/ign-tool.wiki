@@ -7,7 +7,7 @@ Environment variables set in file: `plug:rpm-ostree-overlay.env`
 OSTREE_OVERLAY=htop nano
 #OSTREE_OVERLAY=htop
 OSTREE_OVERLAY_INSTALL_ACTION=rpm-ostree ex livefs --i-like-danger
-#OSTREE_OVERLAY_INSTALL_ACTION=reboot
+#OSTREE_OVERLAY_INSTALL_ACTION=systemctl reboot
 ```
 
 ## Notes:
