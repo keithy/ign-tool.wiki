@@ -6,8 +6,8 @@ Environment variables set in file: `plug:rpm-ostree-overlay.env`
 ```env
 OSTREE_OVERLAY=htop nano
 #OSTREE_OVERLAY=htop
-OSTREE_OVERLAY_INSTALL_ACTION=ex livefs --i-like-danger
-#OSTREE_OVERLAY_INSTALL_ACTION=--reboot
+OSTREE_OVERLAY_INSTALL_ACTION=rpm-ostree ex livefs --i-like-danger
+#OSTREE_OVERLAY_INSTALL_ACTION=reboot
 ```
 
 ## Notes:
@@ -29,8 +29,8 @@ systemd.units[+]:
         [Service]
         Type=oneshot
         ExecStart=rpm-ostree install ${OSTREE_OVERLAY}
-        # --reboot OR ex livefs --i-like-danger
-        ExecStartPost=rpm-ostree ${OSTREE_OVERLAY_INSTALL_ACTION}
+        # reboot OR rpm-ostree ex livefs --i-like-danger
+        ExecStartPost=${OSTREE_OVERLAY_INSTALL_ACTION}
         [Install]
         WantedBy=multi-user.target
         RequiredBy=boot-complete.target
