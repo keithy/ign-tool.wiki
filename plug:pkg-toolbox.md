@@ -21,7 +21,7 @@ storage.files[+]:
   mode: 0644
 
 storage.files[+]:
-  path: /opt/inbox/package/core/toolbox_install.sh
+  path: /opt/inbox/package/core/toolbox_v0.0.17.install.sh
   contents:
     inline: |
       #!/bin/bash
