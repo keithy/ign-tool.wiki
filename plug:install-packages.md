@@ -38,7 +38,6 @@ storage.files[+]:
         id: 0
     contents:
         inline: |
-            set -o allexport
             PACKAGES="/usr/local/lib"
             TAR_PATH="$1"
             IFS=/ read -r a b c PROFILE USER ARCHIVE <<< "$TAR_PATH"
