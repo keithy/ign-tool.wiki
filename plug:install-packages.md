@@ -44,9 +44,12 @@ storage.files[+]:
             IFS=/ read -r a b c PROFILE USER ARCHIVE <<< "$TAR_PATH"
             PKG="${ARCHIVE%.tar.[xg]z}"
             PKG_NAME=${PKG%_*}
+            EXTN="${ARCHIVE##*.}"
             mkdir -p "$PACKAGES/$PKG"
-            tar xvzf "$TAR_PATH" --strip-components 1 -C $PACKAGES/$PKG && \
-              ln -s "$PACKAGES/$PKG" "$PACKAGES/$PKG_NAME"
+            [[ "$EXTN" == "gz ]] && options="xvfz"
+            [[ "$EXTN" == "xz ]] && options="xvfJ"
+            tar $options "$TAR_PATH" --strip-components 1 -C $PACKAGES/$PKG && \
+               ln -s "$PACKAGES/$PKG" "$PACKAGES/$PKG_NAME"
             INSTALL_SH="$PACKAGES/$PKG/pkg/scripts/install.sh"
             if [[ ! -e "$INSTALL_SH" ]]; then
                su -m "$USER" "$INSTALL_SH" "$PACKAGES/$PKG_NAME"
