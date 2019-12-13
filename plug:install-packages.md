@@ -51,12 +51,14 @@ storage.files[+]:
             tar $options "$TAR_PATH" --strip-components 1 -C $PACKAGES/$PKG && \
                ln -s "$PACKAGES/$PKG" "$PACKAGES/$PKG_NAME"
             INSTALL_SH="$PACKAGES/$PKG/pkg/scripts/install.sh"
-            if [[ ! -e "$INSTALL_SH" ]]; then
-               su -m "$USER" "$INSTALL_SH" "$PACKAGES/$PKG_NAME"
-            fi
+            [[ -f "$INSTALL_SH" ]] && su -m "$USER" "$INSTALL_SH" "$PACKAGES/$PKG_NAME"
+            INSTALL_SH="${TAR_PATH%.tar.[xg]z}.install.sh"
+            [[ -f "$INSTALL_SH" ]] && su -m "$USER" "$INSTALL_SH" "$PACKAGES/$PKG_NAME"
             METADATA="$PACKAGES/$PKG/pkg/pkg-release"
-            portablectl attach --no-reload --copy=symlink "--profile=$PROFILE" "$PACKAGES/$PKG" && \
-              systemctl enable $(grep "^UNITS_ENABLE=" "$METADATA" | cut -d '=' -f2) && \
+            if [[ -f "$METADATA" ]]; then
+              portablectl attach --no-reload --copy=symlink "--profile=$PROFILE" "$PACKAGES/$PKG" || true
+              systemctl enable $(grep "^UNITS_ENABLE=" "$METADATA" | cut -d '=' -f2) || true
               systemctl start $(grep "^UNITS_START=" "$METADATA" | cut -d '=' -f2) || true
+            fi
             echo "Finished installing $PACKAGES/$PKG"        
 ```
