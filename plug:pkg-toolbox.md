@@ -19,4 +19,9 @@ storage.files[+]:
     verification:
       hash: sha512-0be37d12da982f2e630461de508edbcac58443c33b3c57a8ced008d5115031d0cc61e00eb4d90f9edcdb556aff88af8817bfd468cfe208036793633da5047fb6
   mode: 0644
+  path: /opt/inbox/package/core/toolbox_install.sh
+  contents:
+    inline: |
+      #!/bin/bash
+      ln -s /usr/local/lib/toolbox/toolbox /usr/local/bin/toolbox     
 ```
