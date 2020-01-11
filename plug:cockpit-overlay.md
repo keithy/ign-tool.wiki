@@ -4,7 +4,8 @@ This **plug** installs the overlays listed in the environment variable OSTREE_OV
 
 Environment variables set in file: `cockpit-overlay.env`
 ```env
-COCKPIT_EXTENSIONS=""
+COCKPIT_EXTENSIONS=
+
 ```
 
 ## Notes:
