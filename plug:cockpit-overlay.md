@@ -1,4 +1,6 @@
-## Install rpms using ostree overlays
+## Install cockpit - systems management web-gui
+
+> The easy-to-use, integrated, glanceable, and open web-based interface for your servers
 
 This **plug** installs cockpit according to https://cockpit-project.org/running.html
 
