@@ -7,8 +7,7 @@ This **plug** installs cockpit according to https://hub.docker.com/r/cockpit/ws
 Environment variables set in file: `cockpit-overlay.env`
 ```env
 COCKPIT_EXTENSIONS=cockpit-kdump cockpit-networkmanager
-PASSWORD_ENABLED_USERS=core
-
+PASSWORD_ENABLED_USERS=core Address 192.168.1.0/24
 ```
 
 ## Notes:
@@ -36,7 +35,7 @@ systemd.units[+]:
         RequiredBy=boot-complete.target
 
 storage.files[+]:
-    path: /etc/ssh/sshd_config.d/enable_password_logins
+    path: /etc/ssh/sshd_config.d/cockpit_enable_password_access
     mode: 0644
     contents:
         inline: |
