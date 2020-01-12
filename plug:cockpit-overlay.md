@@ -34,6 +34,25 @@ systemd.units[+]:
         WantedBy=multi-user.target
         RequiredBy=boot-complete.target
 
+systemd.units[+]:
+    name: install-cockpit.service
+    enabled: true
+    contents: |
+        [Unit]
+        Description=Install Cockpit
+        ConditionPathExists=!/etc/systemd/system/cockpit.service
+        Wants=network-online.target
+        After=network-online.target
+        After=multi-user.target
+        [Service]
+        Type=oneshot
+        ExecStart=podman container runlabel INSTALL cockpit/ws cockpit/ws
+        ExecStart=systemctl enable cockpit.service
+        ExecStartPost=systemctl start cockpit.service
+        [Install]
+        WantedBy=multi-user.target
+        RequiredBy=boot-complete.target
+
 storage.files[+]:
     path: /etc/ssh/sshd_config.d/cockpit_enable_password_access
     mode: 0644
