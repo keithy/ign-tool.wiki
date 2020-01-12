@@ -8,7 +8,7 @@ systemd.units[+]:
         [Unit]
         Description=Compose sshd_config
         ConditionFirstBoot=yes
-        After=multi-user.target
+        After=network.target
         Before=sshd.service
         [Service]
         Type=oneshot
