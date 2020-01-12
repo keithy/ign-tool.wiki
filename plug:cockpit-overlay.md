@@ -40,6 +40,7 @@ systemd.units[+]:
     contents: |
         [Unit]
         Description=Install Cockpit
+        ConditionFileIsExecutable=/usr/bin/cockpit-bridge
         ConditionPathExists=!/etc/systemd/system/cockpit.service
         Wants=network-online.target
         After=network-online.target
