@@ -60,6 +60,8 @@ storage.files[+]:
     contents:
         inline: |
             # Added for cockpit
+            Match Group cockpit
+                PasswordAuthentication yes
             Match User ${PASSWORD_ENABLED_USERS}
                 PasswordAuthentication yes
 ```
