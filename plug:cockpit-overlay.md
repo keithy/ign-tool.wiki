@@ -7,11 +7,14 @@ This **plug** installs cockpit according to https://hub.docker.com/r/cockpit/ws
 Environment variables set in file: `cockpit-overlay.env`
 ```env
 COCKPIT_EXTENSIONS=cockpit-kdump cockpit-networkmanager
+PASSWORD_ENABLED_USERS=core
 
 ```
 
 ## Notes:
-Adding overlays to rpm-ostree is risky due to the push model used for providing server updates since upstream testing may not have been performed on your specific combination of packages.
+
+Risk: future server updates are unlikely to have been tested with this combination of packages.
+Dependencies: [plug:enable-sshd-dropins](https://github.com/keithy/ign-tool/wiki/plug:enable-sshd-dropins)
 
 ### The Plug:
 ```yaml
@@ -31,4 +34,13 @@ systemd.units[+]:
         [Install]
         WantedBy=multi-user.target
         RequiredBy=boot-complete.target
+
+storage.files[+]:
+    path: /etc/ssh/sshd_config.d/enable_password_logins
+    mode: 0644
+    contents:
+        inline: |
+            # Added for cockpit
+            Match User ${PASSWORD_ENABLED_USERS}
+                PasswordAuthentication yes
 ```
