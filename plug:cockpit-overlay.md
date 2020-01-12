@@ -1,6 +1,6 @@
 ## Install rpms using ostree overlays
 
-This **plug** installs the overlays listed in the environment variable OSTREE_OVERLAY.
+This **plug** installs cockpit according to https://cockpit-project.org/running.html
 
 Environment variables set in file: `cockpit-overlay.env`
 ```env
