@@ -35,7 +35,7 @@ systemd.units[+]:
         RequiredBy=boot-complete.target
 
 systemd.units[+]:
-    name: install-cockpit.service
+    name: install-cockpit-service.service
     enabled: true
     contents: |
         [Unit]
