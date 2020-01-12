@@ -8,6 +8,7 @@ Environment variables set in file: `cockpit-overlay.env`
 ```env
 COCKPIT_EXTENSIONS=cockpit-kdump cockpit-networkmanager
 PASSWORD_ENABLED_USERS=core Address 192.168.1.0/24
+PASSWORD_ENABLED_GROUPS=cockpit Address 192.168.1.0/24
 ```
 
 ## Notes:
@@ -60,7 +61,7 @@ storage.files[+]:
     contents:
         inline: |
             # Added for cockpit
-            Match Group cockpit
+            Match Group ${PASSWORD_ENABLED_GROUPS}
                 PasswordAuthentication yes
             Match User ${PASSWORD_ENABLED_USERS}
                 PasswordAuthentication yes
