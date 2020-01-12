@@ -39,7 +39,7 @@ systemd.units[+]:
     enabled: true
     contents: |
         [Unit]
-        Description=Install Cockpit
+        Description=Install-Enable-Start Cockpit Service Unit
         ConditionFileIsExecutable=/usr/bin/cockpit-bridge
         ConditionPathExists=!/etc/systemd/system/cockpit.service
         Wants=network-online.target
