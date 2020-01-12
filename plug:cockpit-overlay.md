@@ -1,8 +1,8 @@
-## Install cockpit - systems management web-gui
+## Install https://cockpit-project.org - systems management web-gui 
 
 > The easy-to-use, integrated, glanceable, and open web-based interface for your servers
 
-This **plug** installs cockpit according to https://cockpit-project.org/running.html
+This **plug** installs cockpit according to https://hub.docker.com/r/cockpit/ws
 
 Environment variables set in file: `cockpit-overlay.env`
 ```env
