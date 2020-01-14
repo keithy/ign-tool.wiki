@@ -16,22 +16,33 @@ Adding overlays to rpm-ostree is risky due to the push model used for providing 
 ### The Plug:
 ```yaml
 systemd.units[+]:
-    name: install-overlayed-rpms.service
+    name: rpm-ostree-install-overlays.service
     enabled: true
     contents: |
         [Unit]
-        Description=Install Overlay Packages
+        Description=Download & Ready Overlayed Packages
         ConditionFirstBoot=yes
-        Wants=network-online.target
-        After=network-online.target
-        After=multi-user.target
-        After=boot-complete.target
+        Before=boot-complete.target
         [Service]
         Type=oneshot
         ExecStart=rpm-ostree install ${OSTREE_OVERLAY}
+
+        [Install]
+        RequiredBy=boot-complete.target
+
+systemd.units[+]:
+    name: rpm-ostree-install-overlays-switch.service
+    enabled: true
+    contents: |
+        [Unit]
+        Description=Switch To Overlayed Configuration
+        ConditionFirstBoot=yes
+        After=boot-complete.target
+        [Service]
+        Type=oneshot
         # reboot OR rpm-ostree ex livefs --i-like-danger
         ExecStartPost=${OSTREE_OVERLAY_INSTALL_ACTION}
         [Install]
-        WantedBy=multi-user.target
-        RequiredBy=boot-complete.target
+        RequiredBy=multi-user.target
+
 ```
