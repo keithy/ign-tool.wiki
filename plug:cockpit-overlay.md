@@ -45,7 +45,7 @@ systemd.units[+]:
         ConditionPathExists=!/etc/systemd/system/cockpit.service
         Wants=network-online.target
         After=network-online.target
-        After=multi-user.target
+        After=boot-complete.target
         [Service]
         Type=oneshot
         ExecStart=podman container runlabel INSTALL cockpit/ws cockpit/ws
@@ -53,7 +53,6 @@ systemd.units[+]:
         ExecStartPost=systemctl start cockpit.service
         [Install]
         WantedBy=multi-user.target
-        RequiredBy=boot-complete.target
 
 storage.files[+]:
     path: /etc/ssh/sshd_config.d/cockpit_enable_password_access
