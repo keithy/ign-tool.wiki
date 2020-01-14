@@ -14,6 +14,5 @@ systemd.units[+]:
         Type=oneshot
         ExecStart=-sh -c 'find /etc/ssh/sshd_config.d -type f -exec cat {} + >> /etc/ssh/sshd_config'
         [Install]
-        WantedBy=multi-user.target
         RequiredBy=sshd.service
 ```
