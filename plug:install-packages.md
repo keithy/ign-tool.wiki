@@ -11,15 +11,15 @@ systemd.units[+]:
         [Unit]
         Description=Install Packages & Attach Portable Services
         ConditionFirstBoot=yes
-        After=multi-user.target
+        After=network.target
         Before=boot-complete.target
+      
         [Service]
         Type=oneshot
         ExecStartPre=setenforce Permissive
         ExecStart=-find /opt/inbox -mindepth 3 -maxdepth 3 -name "*.tar.[xg]z" \
                   -exec sh /usr/local/libexec/coreos-install-pkg.sh {} \;
         [Install]
-        WantedBy=multi-user.target
         RequiredBy=boot-complete.target
 ```
 This installer script unpacks the tarball and treats it as either
