@@ -27,6 +27,7 @@ systemd.units[+]:
         ConditionFirstBoot=yes
         Wants=network-online.target
         After=network-online.target
+        Before=boot-complete.target
         [Service]
         Type=oneshot
         ExecStart=rpm-ostree install cockpit-system cockpit-ostree cockpit-podman ${COCKPIT_EXTENSIONS}
@@ -40,9 +41,8 @@ systemd.units[+]:
         [Unit]
         Description=Install-Enable-Start Cockpit Service Unit
         ConditionFileIsExecutable=/usr/bin/cockpit-bridge
-        ConditionPathExists=!/etc/systemd/system/cockpit.service
-        Wants=network-online.target
-        After=network-online.target
+        ConditionPathExists=!/etc/systemd/system/cockpit.service 
+        Requires=boot-complete.target
         After=boot-complete.target
         [Service]
         Type=oneshot
@@ -50,7 +50,7 @@ systemd.units[+]:
         ExecStart=systemctl enable cockpit.service
         ExecStartPost=systemctl start cockpit.service
         [Install]
-        WantedBy=boot-complete.target
+        WantedBy=multi-user.target
 
 storage.files[+]:
     path: /etc/ssh/sshd_config.d/cockpit_enable_password_access
