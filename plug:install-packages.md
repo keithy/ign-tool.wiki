@@ -11,7 +11,7 @@ systemd.units[+]:
         [Unit]
         Description=Install Packages & Attach Portable Services
         ConditionFirstBoot=yes
-        After=network.target
+        After=network-online.target
         Before=boot-complete.target
       
         [Service]
