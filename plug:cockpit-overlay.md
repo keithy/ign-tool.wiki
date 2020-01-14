@@ -27,12 +27,10 @@ systemd.units[+]:
         ConditionFirstBoot=yes
         Wants=network-online.target
         After=network-online.target
-        #After=multi-user.target
         [Service]
         Type=oneshot
         ExecStart=rpm-ostree install cockpit-system cockpit-ostree cockpit-podman ${COCKPIT_EXTENSIONS}
         [Install]
-        WantedBy=multi-user.target
         RequiredBy=boot-complete.target
 
 systemd.units[+]:
