@@ -52,7 +52,7 @@ systemd.units[+]:
         ExecStart=systemctl enable cockpit.service
         ExecStartPost=systemctl start cockpit.service
         [Install]
-        WantedBy=multi-user.target
+        WantedBy=boot-complete.target
 
 storage.files[+]:
     path: /etc/ssh/sshd_config.d/cockpit_enable_password_access
