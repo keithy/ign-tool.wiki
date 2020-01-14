@@ -8,6 +8,7 @@ Environment variables set in file: `cockpit-overlay.env`
 ```env
 COCKPIT_EXTENSIONS=cockpit-kdump cockpit-networkmanager
 PASSWORD_ENABLED_GROUPS=cockpit
+
 ```
 
 ## Notes:
