@@ -7,8 +7,7 @@ This **plug** installs cockpit according to https://hub.docker.com/r/cockpit/ws
 Environment variables set in file: `cockpit-overlay.env`
 ```env
 COCKPIT_EXTENSIONS=cockpit-kdump cockpit-networkmanager
-PASSWORD_ENABLED_USERS=core Address 127.0.0.1
-PASSWORD_ENABLED_GROUPS=cockpit Address 192.168.1.0/24
+PASSWORD_ENABLED_GROUPS=cockpit
 ```
 
 ## Notes:
@@ -61,7 +60,5 @@ storage.files[+]:
         inline: |
             # Added for cockpit
             Match Group ${PASSWORD_ENABLED_GROUPS}
-                PasswordAuthentication yes
-            Match User ${PASSWORD_ENABLED_USERS}
                 PasswordAuthentication yes
 ```
