@@ -6,6 +6,7 @@ This **plug** installs cockpit according to https://hub.docker.com/r/cockpit/ws
 
 Environment variables set in file: `cockpit-overlay.env`
 ```env
+COCKPIT_BASE=cockpit-system cockpit-ostree cockpit-podman
 COCKPIT_EXTENSIONS=cockpit-kdump cockpit-networkmanager
 PASSWORD_ENABLED_GROUPS=cockpit
 
@@ -18,22 +19,6 @@ Dependencies: [plug:enable-sshd-dropins](https://github.com/keithy/ign-tool/wiki
 
 ### The Plug:
 ```yaml
-systemd.units[+]:
-    name: install-cockpit-overlay.service
-    enabled: true
-    contents: |
-        [Unit]
-        Description=Install Cockpit Overlay
-        ConditionFirstBoot=yes
-        Wants=network-online.target
-        After=network-online.target
-        Before=boot-complete.target
-        [Service]
-        Type=oneshot
-        ExecStart=rpm-ostree install cockpit-system cockpit-ostree cockpit-podman ${COCKPIT_EXTENSIONS}
-        [Install]
-        RequiredBy=boot-complete.target
-
 systemd.units[+]:
     name: install-cockpit-service.service
     enabled: true
