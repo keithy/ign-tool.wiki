@@ -27,7 +27,7 @@ systemd.units[+]:
         Type=oneshot
         ExecStart=rpm-ostree install ${OSTREE_OVERLAY} ${COCKPIT_BASE} ${COCKPIT_EXTENSIONS}
         # reboot OR rpm-ostree ex livefs --i-like-danger
-        ExecStartPost=${OSTREE_OVERLAY_INSTALL_ACTION}
+        ExecStart=${OSTREE_OVERLAY_INSTALL_ACTION}
         [Install]
         RequiredBy=boot-complete.target
 
