@@ -26,23 +26,9 @@ systemd.units[+]:
         [Service]
         Type=oneshot
         ExecStart=rpm-ostree install ${OSTREE_OVERLAY} ${COCKPIT_BASE} ${COCKPIT_EXTENSIONS}
-
+        # reboot OR rpm-ostree ex livefs --i-like-danger
+        ExecStartPost=${OSTREE_OVERLAY_INSTALL_ACTION}
         [Install]
         RequiredBy=boot-complete.target
-
-systemd.units[+]:
-    name: rpm-ostree-install-overlays-switch.service
-    enabled: true
-    contents: |
-        [Unit]
-        Description=Switch To Overlayed Configuration
-        ConditionFirstBoot=yes
-        After=boot-complete.target
-        [Service]
-        Type=oneshot
-        # reboot OR rpm-ostree ex livefs --i-like-danger
-        ExecStart=${OSTREE_OVERLAY_INSTALL_ACTION}
-        [Install]
-        RequiredBy=multi-user.target
 
 ```
