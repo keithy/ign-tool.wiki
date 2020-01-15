@@ -25,7 +25,7 @@ systemd.units[+]:
         Before=boot-complete.target
         [Service]
         Type=oneshot
-        ExecStart=rpm-ostree install ${OSTREE_OVERLAY}
+        ExecStart=rpm-ostree install ${OSTREE_OVERLAY} ${COCKPIT_BASE} ${COCKPIT_EXTENSIONS}
 
         [Install]
         RequiredBy=boot-complete.target
