@@ -27,10 +27,9 @@ systemd.units[+]:
     contents: |
         [Unit]
         Description=Install-Enable-Start Cockpit Service Unit
-        ConditionFileIsExecutable=/usr/bin/cockpit-bridge
-        ConditionPathExists=!/etc/systemd/system/cockpit.service 
         Requires=boot-complete.target
         After=boot-complete.target
+        ConditionPathExists=!/etc/systemd/system/cockpit.service 
         [Service]
         Type=oneshot
         ExecStart=podman container runlabel INSTALL cockpit/ws cockpit/ws
