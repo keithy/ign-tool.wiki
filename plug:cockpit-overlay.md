@@ -15,7 +15,9 @@ PASSWORD_ENABLED_GROUPS=cockpit
 ## Notes:
 
 Risk: future server updates are unlikely to have been tested with this combination of packages.
-Dependencies: [plug:enable-sshd-dropins](https://github.com/keithy/ign-tool/wiki/plug:enable-sshd-dropins)
+Dependencies: 
+* [plug:enable-sshd-dropins](https://github.com/keithy/ign-tool/wiki/plug:enable-sshd-dropins)
+* [plug:rpm ostree install overlays](https://github.com/keithy/ign-tool/wiki/plug:rpm-ostree-install-overlays)
 
 ### The Plug:
 ```yaml
