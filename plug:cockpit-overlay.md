@@ -41,7 +41,7 @@ systemd.units[+]:
         WantedBy=multi-user.target
 
 storage.files[+]:
-    path: /etc/ssh/sshd_config.d/cockpit_enable_password_access
+    path: /etc/ssh/sshd_config.d/cockpit_enable_password_access.conf
     mode: 0644
     contents:
         inline: |
