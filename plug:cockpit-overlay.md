@@ -1,6 +1,6 @@
 ## Install https://cockpit-project.org - systems management web-gui 
 
-**TESTED**
+**TESTED with STABLE**
 
 > The easy-to-use, integrated, glanceable, and open web-based interface for your servers
 
