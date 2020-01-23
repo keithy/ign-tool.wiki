@@ -48,7 +48,7 @@ storage.files[+]:
             [[ "$EXTN" == "gz" ]] && options="xvfz"
             [[ "$EXTN" == "xz" ]] && options="xvfJ"
             tar $options "$TAR_PATH" --strip-components 1 -C $PACKAGES/$PKG && \
-               ln -s "$PACKAGES/$PKG" "$PACKAGES/$PKG_NAME"
+               ln -s "$PKG" "$PACKAGES/$PKG_NAME"
             INSTALL_SH="$PACKAGES/$PKG/pkg/scripts/install.sh"
             [[ -f "$INSTALL_SH" ]] && su -m "$USER" "$INSTALL_SH" "$PACKAGES/$PKG_NAME"
             INSTALL_SH="${TAR_PATH%.tar.[xg]z}.install.sh"
