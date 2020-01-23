@@ -1,3 +1,5 @@
+Goss provides a simple and efficient healthcheck. This installation adds a user but not a home directory.
+
 (not tested)
 ```env
 #Add ssh key here (or substitute username)
@@ -32,7 +34,7 @@ storage.files[+]:
     path: /etc/ssh/sshd_config.d/authorized-keys_goss
     mode: 0644
     user:
-        id: 1111
+        id: 111
     contents:
         inline: |
             command="sudo /usr/local/lib/goss/pkg/usr/local/bin/goss -g /etc/goss/goss.yaml validate $SSH_ORIGINAL_COMMAND" ${GOSS_SSH_KEY}
@@ -40,8 +42,10 @@ storage.files[+]:
 # Healthz Check User
 passwd.users[+]:
     name: goss # health check
-    uid: 1111
+    uid: 111
+    system: true
     no_create_home: true
+    no_user_group: true
     groups:
     - sudo
 ```
