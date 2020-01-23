@@ -14,7 +14,7 @@ GOSS_SSH_KEY=${SSH_keith_id_ed25519}
 # In theory the user doesnt even need a home dir 
 
 storage.files[+]:
-    path: /opt/inbox/trusted/goss/goss_v0.2.tar.gz
+    path: /opt/inbox/trusted/root/goss_v0.2.tar.gz
     mode: 0644
     contents:
         source: https://github.com/keithy/portable_goss/archive/goss_v0.2-fedora31-x86_64.tar.gz
