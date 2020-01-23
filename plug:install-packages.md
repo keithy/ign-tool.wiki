@@ -45,8 +45,8 @@ storage.files[+]:
             PKG_NAME=${PKG%_*}
             EXTN="${ARCHIVE##*.}"
             mkdir -p "$PACKAGES/$PKG"
-            [[ "$EXTN" == "gz ]] && options="xvfz"
-            [[ "$EXTN" == "xz ]] && options="xvfJ"
+            [[ "$EXTN" == "gz" ]] && options="xvfz"
+            [[ "$EXTN" == "xz" ]] && options="xvfJ"
             tar $options "$TAR_PATH" --strip-components 1 -C $PACKAGES/$PKG && \
                ln -s "$PACKAGES/$PKG" "$PACKAGES/$PKG_NAME"
             INSTALL_SH="$PACKAGES/$PKG/pkg/scripts/install.sh"
