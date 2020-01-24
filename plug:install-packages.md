@@ -42,7 +42,7 @@ storage.files[+]:
             TAR_PATH="$1"
             IFS=/ read -r a b c PROFILE USER ARCHIVE <<< "$TAR_PATH"
             PKG="${ARCHIVE%.tar.[xg]z}"
-            PKG_NAME=${PKG%_*}
+            PKG_NAME="${PKG%_*}"
             EXTN="${ARCHIVE##*.}"
             mkdir -p "$PACKAGES/$PKG"
             [[ "$EXTN" == "gz" ]] && options="xvfz"
