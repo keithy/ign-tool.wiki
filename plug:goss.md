@@ -19,7 +19,7 @@ storage.files[+]:
     contents:
         source: https://github.com/keithy/portable_goss/archive/goss_v0.2-fedora31-x86_64.tar.gz
         verification:
-            hash: sha512-92e20561ca0152cd44e2b03a5e13720eda38bec0597645db5625061b874b5f3490aa03de81e8b350fc3bc219484853895cdd87eff1013683b73b01b6268c20d5
+            hash: sha512-1dd464fd0f0ef80b6daa8caa24f93cbb660b746e338471f4163c6b9defe4eacfa6bd046676be6829a4485f6a06b3234a093399f87eb192478b61d18cc9a8b0e9
 
 storage.files[+]:
     path: /etc/ssh/sshd_config.d/extra_keys.conf
