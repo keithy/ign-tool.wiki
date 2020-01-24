@@ -59,5 +59,5 @@ storage.files[+]:
               systemctl enable $(grep "^UNITS_ENABLE=" "$METADATA" | cut -d '=' -f2) || true
               systemctl start $(grep "^UNITS_START=" "$METADATA" | cut -d '=' -f2) || true
             fi
-            echo "Finished installing $PACKAGES/$PKG"        
+            echo "Finished installing $PACKAGES/$PKG"
 ```
