@@ -13,11 +13,7 @@ COCKPIT_EXTENSIONS=cockpit-kdump cockpit-networkmanager
 PASSWORD_ENABLED_GROUPS=cockpit
 
 ```
-
-## Notes:
-
-Risk: future server updates are unlikely to have been tested with this combination of packages.
-Dependencies: 
+**Dependencies:**
 * [plug:enable-sshd-dropins](https://github.com/keithy/ign-tool/wiki/plug:enable-sshd-dropins)
 * [plug:rpm ostree install overlays](https://github.com/keithy/ign-tool/wiki/plug:rpm-ostree-install-overlays)
 
@@ -49,3 +45,5 @@ storage.files[+]:
             Match Group ${PASSWORD_ENABLED_GROUPS}
                 PasswordAuthentication yes
 ```
+## Notes:
+Risk: future server updates are unlikely to have been tested with this combination of packages.
