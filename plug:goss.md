@@ -1,15 +1,15 @@
 `goss` provides a simple and efficient healthcheck.
 
-**goss source**
+### goss source
 *   https://github.com/aelsabbahy/goss
 *   https://github.com/SimonBaeumer/goss
 
-This plug version:
+### This plug version:
 * adds the goss binary directly as /usr/local/bin/goss
 * adds a system user `goss`
 * perform health check via `ssh goss@host`
 
-**Dependencies:**
+### Dependencies:
 * [plug:enable-sshd-dropins](https://github.com/keithy/ign-tool/wiki/plug:enable-sshd-dropins)
 
 **env vars:**
@@ -87,7 +87,7 @@ storage.files[+]:
                     skip: false
 
 ```
-## Notes
+### Notes
 example client `~/.ssh/config` to use when using VM's
 ```
 Host 192.168.*.*
