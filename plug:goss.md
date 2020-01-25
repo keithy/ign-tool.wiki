@@ -36,6 +36,7 @@ passwd.users[+]:
     name: goss # health check
     uid: 111
     system: true
+    home_dir: /
     no_create_home: true
     no_user_group: true
     groups:
