@@ -1,4 +1,7 @@
-Goss provides a simple and efficient healthcheck. This installation adds the goss binary directly as /usr/local/bin/goss
+Goss provides a simple and efficient healthcheck. This version
+* adds the goss binary directly as /usr/local/bin/goss
+* adds a system user `goss`
+* perform health check via `ssh goss@host`
 
 ```env
 #Add ssh key here (will attempt to envsubst users public key)
@@ -41,4 +44,30 @@ passwd.users[+]:
     no_user_group: true
     groups:
     - sudo
+
+storage.files[+]:
+    path: /etc/goss/goss.yaml
+    mode: 0644
+    user:
+        id: 111
+    contents:
+        inline: |
+            service:
+                sshd:
+                    enabled: true
+                    running: true
+            user:
+                goss:
+                    exists: true
+                    uid: 111
+                    home: /
+            command:
+                "disk_space_alert(>=95%)":
+                    exit-status: 0
+                    exec: "df --exclude-type=tmpfs --exclude-type=devtmpfs --local"
+                    stdout: ["!/\\s(100|9[5-9])%/"] # >= 95%
+                    stderr: []
+                    timeout: 3000 #ms
+                    skip: false
+
 ```
