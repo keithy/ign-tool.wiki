@@ -12,12 +12,12 @@
 ### Dependencies:
 * [plug:enable-sshd-dropins](https://github.com/keithy/ign-tool/wiki/plug:enable-sshd-dropins)
 
-**env vars:**
+#### env vars:
 ```env
 #Add ssh key here (will attempt to envsubst users public key)
 GOSS_SSH_KEY=${USER_id_ed25519}
 ```
-**yq script**
+#### yq script
 ```yaml
 storage.files[+]:
     path: /usr/local/bin/goss
