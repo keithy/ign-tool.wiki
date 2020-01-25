@@ -56,6 +56,12 @@ storage.files[+]:
                 sshd:
                     enabled: true
                     running: true
+                fedora-coreos-pinger:
+                    enabled: true
+                    running: true
+                zincati:
+                    enabled: true
+                    running: true
             user:
                 goss:
                     exists: true
