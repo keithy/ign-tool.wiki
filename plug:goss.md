@@ -11,8 +11,8 @@ storage.files[+]:
     mode: 0644
     contents:
         source: https://github.com/aelsabbahy/goss/releases/download/v0.3.9/goss-linux-386
-    verification:
-        hash: sha512-de38857f9440ea82f9e29f9a7199bfbb71104763b166413b5d9d0fdb8b3e21d6990aafa9aee4e6c3831b35aa3ce6c6674406a166823fbca89b87283180e61e2e
+        verification:
+            hash: sha512-de38857f9440ea82f9e29f9a7199bfbb71104763b166413b5d9d0fdb8b3e21d6990aafa9aee4e6c3831b35aa3ce6c6674406a166823fbca89b87283180e61e2e
 storage.files[+]:
     path: /etc/ssh/sshd_config.d/extra_keys.conf
     mode: 0600
