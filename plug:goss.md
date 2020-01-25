@@ -1,7 +1,7 @@
 Goss provides a simple and efficient healthcheck. This installation adds the goss binary directly as /usr/local/bin/goss
 
 ```env
-#Add ssh key here (or substitute username)
+#Add ssh key here (ign will attempt to use users public key)
 GOSS_SSH_KEY=${USER_id_ed25519}
 ```
 
