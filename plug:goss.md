@@ -3,6 +3,16 @@ Goss provides a simple and efficient healthcheck. This version
 * adds a system user `goss`
 * perform health check via `ssh goss@host`
 
+example client `~/.ssh/config` to use when using VM's
+```
+Host 192.168.*.*
+    UserKnownHostsFile=/dev/null
+    StrictHostKeyChecking=no
+    LogLevel ERROR
+    Match User goss
+        LogLevel QUIET
+```
+
 ```env
 #Add ssh key here (will attempt to envsubst users public key)
 GOSS_SSH_KEY=${USER_id_ed25519}
