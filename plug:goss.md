@@ -8,7 +8,7 @@ GOSS_SSH_KEY=${USER_id_ed25519}
 ```yaml
 storage.files[+]:
     path: /usr/local/bin/goss
-    mode: 0644
+    mode: 0555
     contents:
         source: https://github.com/aelsabbahy/goss/releases/download/v0.3.9/goss-linux-386
         verification:
