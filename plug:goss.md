@@ -1,4 +1,9 @@
-Goss provides a simple and efficient healthcheck. This version
+`goss` provides a simple and efficient healthcheck.
+**goss source**
+*   https://github.com/aelsabbahy/goss
+*   https://github.com/SimonBaeumer/goss
+
+This plug version:
 * adds the goss binary directly as /usr/local/bin/goss
 * adds a system user `goss`
 * perform health check via `ssh goss@host`
