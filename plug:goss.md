@@ -1,6 +1,6 @@
 `goss` provides a simple and efficient healthcheck.
 
-### goss source:
+### source and docs:
 *   https://github.com/aelsabbahy/goss
 *   https://github.com/SimonBaeumer/goss
 
