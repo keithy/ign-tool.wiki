@@ -12,7 +12,7 @@ Host 192.168.*.*
     Match User goss
         LogLevel QUIET
 ```
-**goss.env:**
+**env vars:**
 ```env
 #Add ssh key here (will attempt to envsubst users public key)
 GOSS_SSH_KEY=${USER_id_ed25519}
