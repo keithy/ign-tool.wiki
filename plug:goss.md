@@ -1,6 +1,5 @@
-Goss provides a simple and efficient healthcheck. This installation adds a user but not a home directory.
+Goss provides a simple and efficient healthcheck. This installation adds the goss binary directly as /usr/local/bin/goss
 
-(not tested)
 ```env
 #Add ssh key here (or substitute username)
 GOSS_SSH_KEY=${SSH_keith_id_ed25519}
@@ -14,13 +13,12 @@ GOSS_SSH_KEY=${SSH_keith_id_ed25519}
 # In theory the user doesnt even need a home dir 
 
 storage.files[+]:
-    path: /opt/inbox/trusted/root/goss_v0.2.tar.gz
+    path: /usr/local/bin/goss
     mode: 0644
     contents:
-        source: https://github.com/keithy/portable_goss/archive/goss_v0.2-fedora31-x86_64.tar.gz
-        verification:
-            hash: sha512-1dd464fd0f0ef80b6daa8caa24f93cbb660b746e338471f4163c6b9defe4eacfa6bd046676be6829a4485f6a06b3234a093399f87eb192478b61d18cc9a8b0e9
-
+        source: https://github.com/aelsabbahy/goss/releases/download/v0.3.9/goss-linux-386
+    verification:
+        hash: sha512-de38857f9440ea82f9e29f9a7199bfbb71104763b166413b5d9d0fdb8b3e21d6990aafa9aee4e6c3831b35aa3ce6c6674406a166823fbca89b87283180e61e2e
 storage.files[+]:
     path: /etc/ssh/sshd_config.d/extra_keys.conf
     mode: 0600
@@ -37,7 +35,7 @@ storage.files[+]:
         id: 111
     contents:
         inline: |
-            command="sudo /usr/local/lib/goss/pkg/usr/local/bin/goss -g /etc/goss/goss.yaml validate $SSH_ORIGINAL_COMMAND" ${GOSS_SSH_KEY}
+            command="sudo /usr/local/bin/goss -g /etc/goss/goss.yaml validate $SSH_ORIGINAL_COMMAND" ${GOSS_SSH_KEY}
 
 # Healthz Check User
 passwd.users[+]:
