@@ -17,7 +17,7 @@ Host 192.168.*.*
 #Add ssh key here (will attempt to envsubst users public key)
 GOSS_SSH_KEY=${USER_id_ed25519}
 ```
-
+**yq script**
 ```yaml
 storage.files[+]:
     path: /usr/local/bin/goss
