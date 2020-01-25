@@ -2,7 +2,7 @@ Goss provides a simple and efficient healthcheck. This installation adds the gos
 
 ```env
 #Add ssh key here (or substitute username)
-GOSS_SSH_KEY=${SSH_keith_id_ed25519}
+GOSS_SSH_KEY=${USER_id_ed25519}
 ```
 
 ```yaml
