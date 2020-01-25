@@ -6,12 +6,6 @@ GOSS_SSH_KEY=${SSH_keith_id_ed25519}
 ```
 
 ```yaml
-# ./goss_v0.2/pkg/scripts/install.sh is run under the user chosen here (goss).
-# - installs a symlink to itself in the users ~/bin
-# The user can use goss according to their access rights
-# The user can be given privileged but restricted ssh access
-# In theory the user doesnt even need a home dir 
-
 storage.files[+]:
     path: /usr/local/bin/goss
     mode: 0644
