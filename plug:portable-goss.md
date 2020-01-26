@@ -1,7 +1,7 @@
 This installation provides a server via an attachable portable service.
 ```yaml
 storage.files[+]:
-    path: /opt/inbox/trusted/root/goss_v0.3.tar.gz
+  - path: /opt/inbox/trusted/root/goss_v0.3.tar.gz
     mode: 0644
     contents:
         source: https://github.com/keithy/portable_goss/archive/goss_v0.3-fedora31-x86_64.tar.gz
