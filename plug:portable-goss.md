@@ -7,7 +7,7 @@ GOSS_UNITS_ENABLE=goss.socket
 
 ```yaml
 storage.files[+]:
-    path: /etc/goss/pkg-info
+    path: /etc/goss/pkg-release
     mode: 0644
     contents: |
         UNITS_ENABLE=${GOSS_UNITS_ENABLE}
