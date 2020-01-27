@@ -1,5 +1,16 @@
 This installation provides a server via an attachable portable service.
+```env
+GOSS_UNITS_ENABLE=goss.socket
+```
+
 ```yaml
+storage.files[+]:
+    path: /etc/goss/pkg-info
+    mode: 0644
+    contents: |
+        UNITS_ENABLE=${GOSS_UNITS_ENABLE}
+        UNITS_START=${GOSS_UNITS_ENABLE}
+
 storage.files[+]:
     path: /opt/inbox/trusted/root/goss_v0.3.tar.gz
     mode: 0644
