@@ -9,9 +9,10 @@ GOSS_UNITS_ENABLE=goss.socket
 storage.files[+]:
     path: /etc/goss/pkg-release
     mode: 0644
-    contents: |
-        UNITS_ENABLE=${GOSS_UNITS_ENABLE}
-        UNITS_START=${GOSS_UNITS_ENABLE}
+    contents: 
+        inline: |
+            UNITS_ENABLE=${GOSS_UNITS_ENABLE}
+            UNITS_START=${GOSS_UNITS_ENABLE}
 
 storage.files[+]:
     path: /opt/inbox/trusted/root/goss_v0.3.tar.gz
