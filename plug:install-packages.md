@@ -3,6 +3,13 @@
 This **unit** finds all tarballs placed by **ignition** in the `/opt/inbox` directory and 
 feeds them to an installer script `coreos-install-pkg.sh` (see below)
 
+The installer script uncompresses the tarball to /usr/local/lib/<PKG>
+
+It looks to run `pkg/scripts/install.sh`
+It installs `pkg/pkg-release` in `/etc/<PKG_NAME>` if it does not exist. This allows pkg-release to be overriden by providing the file directly via ignition (see [portable-goss](https://github.com/keithy/ign-tool/wiki/plug:portable-goss)) for an example)
+
+(todo: rename pkg-release to portable-release) ?
+
 ```yaml
 systemd.units[+]:
     name: install-pkgs.service
