@@ -1,5 +1,7 @@
 This installation provides a server via an attachable portable service.
 ```env
+#Default
+#GOSS_UNITS_ENABLE=goss-serve.service
 GOSS_UNITS_ENABLE=goss.socket
 ```
 
