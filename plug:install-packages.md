@@ -54,12 +54,12 @@ storage.files[+]:
             INSTALL_SH="${TAR_PATH%.tar.[xg]z}.install.sh"
             [[ -f "$INSTALL_SH" ]] && su -m "$USER" "$INSTALL_SH" "$PACKAGES/$PKG_NAME"
             mkdir -p "/etc/$PKG_NAME"
-            INIT="/etc/$PKG_NAME/pkg-init"
-            [[ ! -f "$INIT" ]] && cp "$PACKAGES/$PKG/pkg/pkg-init" "$INIT" || true
-            if [[ -f "$INIT" ]]; then
+            META="/etc/$PKG_NAME/pkg-release"
+            [[ ! -f "$META" ]] && cp "$PACKAGES/$PKG/pkg/pkg-release" "$META" || true
+            if [[ -f "$META" ]]; then
               portablectl attach --no-reload --copy=symlink "--profile=$PROFILE" "$PACKAGES/$PKG" || true
-              systemctl enable $(grep "^UNITS_ENABLE=" "$INIT" | cut -d '=' -f2) || true
-              systemctl start $(grep "^UNITS_START=" "$INIT" | cut -d '=' -f2) || true
+              systemctl enable $(grep "^UNITS_ENABLE=" "$META" | cut -d '=' -f2) || true
+              systemctl start $(grep "^UNITS_START=" "$META" | cut -d '=' -f2) || true
             fi
             echo "Finished installing $PACKAGES/$PKG"
 ```
