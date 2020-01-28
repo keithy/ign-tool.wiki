@@ -1,4 +1,5 @@
-This installation provides a server via an attachable portable service.
+This installation provides a server via an attachable portable service using a [portable_goss chroot environment](https://github.com/keithy/portable_goss) around goss. 
+
 ```env
 #Default
 #GOSS_UNITS_ENABLE=goss-serve.service
