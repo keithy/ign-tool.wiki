@@ -6,9 +6,7 @@ feeds them to an installer script `coreos-install-pkg.sh` (see below)
 The installer script uncompresses the tarball to /usr/local/lib/<PKG>
 
 It looks to run `pkg/scripts/install.sh`
-It installs `pkg/pkg-release` in `/etc/<PKG_NAME>` if it does not exist. This allows pkg-release to be overriden by providing the file directly via ignition (see [portable-goss](https://github.com/keithy/ign-tool/wiki/plug:portable-goss)) for an example)
-
-(todo: rename pkg-release to portable-release) ?
+It installs `pkg/portable.conf` in `/etc/<PKG_NAME>` if it does not exist. This allows `portable.conf` to be overriden by providing the file directly via ignition (see [portable-goss](https://github.com/keithy/ign-tool/wiki/plug:portable-goss)) for an example)
 
 ```yaml
 systemd.units[+]:
@@ -61,12 +59,12 @@ storage.files[+]:
             INSTALL_SH="${TAR_PATH%.tar.[xg]z}.install.sh"
             [[ -f "$INSTALL_SH" ]] && su -m "$USER" "$INSTALL_SH" "$PACKAGES/$PKG_NAME"
             mkdir -p "/etc/$PKG_NAME"
-            META="/etc/$PKG_NAME/pkg-release"
-            [[ ! -f "$META" ]] && cp "$PACKAGES/$PKG/pkg/pkg-release" "$META" || true
-            if [[ -f "$META" ]]; then
+            CONF="/etc/$PKG_NAME/portable.conf"
+            [[ ! -f "$CONF" ]] && cp "$PACKAGES/$PKG/pkg/portable.conf" "$CONF" || true
+            if [[ -f "$CONF" ]]; then
               portablectl attach --no-reload --copy=symlink "--profile=$PROFILE" "$PACKAGES/$PKG" || true
-              systemctl enable $(grep "^UNITS_ENABLE=" "$META" | cut -d '=' -f2) || true
-              systemctl start $(grep "^UNITS_START=" "$META" | cut -d '=' -f2) || true
+              systemctl enable $(grep "^UNITS_ENABLE=" "$CONF" | cut -d '=' -f2) || true
+              systemctl start $(grep "^UNITS_START=" "$CONF" | cut -d '=' -f2) || true
             fi
             echo "Finished installing $PACKAGES/$PKG"
 ```
