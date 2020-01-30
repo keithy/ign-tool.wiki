@@ -1,9 +1,23 @@
 ```
-      "dropins": [
-          {
-            "contents": "[Service]\n# Override Execstart in main unit\nExecStart=\n# Add new Execstart with `-` prefix to ignore failure\nExecStart=-/usr/sbin/agetty --autologin core --noclear %I $TERM\nTTYVTDisallocate=no\n",
-            "name": "autologin-core.conf"
-          }
-        ],
-        "name": "serial-getty@ttyS0.service"
+## Autologin snippet
+
+This **unit** dropin sets to autologin
+
+(not yet tested)
+
+```yaml
+systemd.units[+]:
+    name: serial-getty@ttyS0.service
+    dropins:
+      - name: autologin-core.conf
+        contents: |
+          [Service]
+          # Override Execstart in main unit
+          ExecStart=
+          # Add new Execstart with `-` prefix to ignore failure
+          ExecStart=-/usr/sbin/agetty --autologin core --noclear %I $TERM
+          TTYVTDisallocate=no
+```
+         
+        
 ```
