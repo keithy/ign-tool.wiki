@@ -1,4 +1,3 @@
-```
 ## Autologin snippet
 
 This **unit** dropin sets to autologin
