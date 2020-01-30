@@ -6,7 +6,7 @@ This wiki is a **public** repository for **ignition** *"plugs"*, useful snippets
 
 .. _FCOS: https://getfedora.org/en/coreos/
 .. _getting started: https://docs.fedoraproject.org/en-US/fedora-coreos/getting-started/
-.. _ignition.json: https://github.com/coreos/ignition/blob/master/doc/getting-started.md
+.. _ignition.yaml: https://github.com/coreos/ignition/blob/master/doc/getting-started.md
 .. _Logomakr.com: http://Logomakr.com
 .. [1] Logo made with `Logomakr.com`_
 
