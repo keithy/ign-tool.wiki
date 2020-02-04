@@ -6,9 +6,9 @@ feeds them to an installer script `coreos-install-pkg.sh` (see below), which han
 1. A package of code installed by a shell script
 2. A `systemd` portable service installed via `portablectl attach ...`
 
-The installer script uncompresses the tarball to /usr/local/lib/<PKG>
+The script `coreos-install-pkg.sh` uncompresses the tarball to /usr/local/lib/<PKG>
 
-It looks to run `/usr/local/lib/<PKG>/pkg/scripts/install.sh` as a simple install script, this script may be overriden via `ignition` if the tarball is accompanied by a /opt/inbox/<pkg_name>.install.sh
+Then it looks to run `/usr/local/lib/<PKG>/pkg/scripts/install.sh` as a simple install script, this script may be overriden via `ignition` if the tarball is accompanied by a /opt/inbox/<pkg_name>.install.sh
 
 Alternatively it may also "attach" the package as a systemd portable service. It installs `pkg/portable.conf` in `/etc/<PKG_NAME>` if it does not exist. This allows `ignition` to provide an alternative `portable.conf` (see [portable-goss](https://github.com/keithy/ign-tool/wiki/plug:portable-goss)) for an example)
 
