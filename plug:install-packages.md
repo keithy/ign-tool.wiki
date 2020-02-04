@@ -1,12 +1,16 @@
 ## Packages and Portable Containers
 
 This **unit** finds all tarballs placed by **ignition** in the `/opt/inbox` directory and 
-feeds them to an installer script `coreos-install-pkg.sh` (see below)
+feeds them to an installer script `coreos-install-pkg.sh` (see below), which handles two use cases:
+
+1. A package of code installed by a shell script
+2. A `systemd` portable service installed via `portablectl attach ...`
 
 The installer script uncompresses the tarball to /usr/local/lib/<PKG>
 
-It looks to run `pkg/scripts/install.sh`
-It installs `pkg/portable.conf` in `/etc/<PKG_NAME>` if it does not exist. This allows `portable.conf` to be overriden by providing the file directly via ignition (see [portable-goss](https://github.com/keithy/ign-tool/wiki/plug:portable-goss)) for an example)
+It looks to run `/usr/local/lib/<PKG>/pkg/scripts/install.sh` as a simple install script, this script may be overriden via `ignition` if the tarball is accompanied by a /opt/inbox/<pkg_name>.install.sh
+
+Alternatively it may also "attach" the package as a systemd portable service. It installs `pkg/portable.conf` in `/etc/<PKG_NAME>` if it does not exist. This allows `ignition` to provide an alternative `portable.conf` (see [portable-goss](https://github.com/keithy/ign-tool/wiki/plug:portable-goss)) for an example)
 
 ```yaml
 systemd.units[+]:
@@ -54,9 +58,9 @@ storage.files[+]:
             [[ "$EXTN" == "xz" ]] && options="xvfJ"
             tar $options "$TAR_PATH" --strip-components 1 -C $PACKAGES/$PKG && \
                ln -s "$PKG" "$PACKAGES/$PKG_NAME"
+            OVERRIDE_INSTALL_SH="${TAR_PATH%.tar.[xg]z}.install.sh"
             INSTALL_SH="$PACKAGES/$PKG/pkg/scripts/install.sh"
-            [[ -f "$INSTALL_SH" ]] && su -m "$USER" "$INSTALL_SH" "$PACKAGES/$PKG_NAME"
-            INSTALL_SH="${TAR_PATH%.tar.[xg]z}.install.sh"
+            [[ -e "$OVERRIDE_INSTALL_SH" ]] && cp "$OVERRIDE_INSTALL_SH" "$INSTALL_SH"
             [[ -f "$INSTALL_SH" ]] && su -m "$USER" "$INSTALL_SH" "$PACKAGES/$PKG_NAME"
             mkdir -p "/etc/$PKG_NAME"
             CONF="/etc/$PKG_NAME/portable.conf"
