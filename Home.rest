@@ -1,6 +1,6 @@
 .. raw:: html
 
-    <img src="https://assets.gitlab-static.net/uploads/-/system/project/avatar/15371798/LogoMakr_5gT8vd.png" height="140" alt="ignition tools - the spark starts here">
+    <img src="https://gitlab.com/uploads/-/system/project/avatar/15371798/LogoMakr_5gT8vd.png?width="140" height="140" alt="ignition tools - the spark starts here">
 
 This wiki is a **public** repository for **ignition** *"plugs"*, useful snippets, applications and modules packaged such that they can be merged (using yq) into an `FCOS`_ - `ignition.yaml`_ file for deployment to a provision a server node.
 
